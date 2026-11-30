@@ -82,7 +82,12 @@
 
     <!-- Detailansicht einer Abrechnung -->
     <main id="tab-settlement" class="tab hidden">
-      <button class="btn ghost small" id="back-btn">← Zurück</button>
+      <div class="detail-head">
+        <button type="button" class="back-btn" id="back-btn" aria-label="Zurück zum Verlauf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <h2 id="settlement-title">Abrechnung</h2>
+      </div>
       <section class="balance-card" id="settlement-balance"></section>
       <section class="stats" id="settlement-stats"></section>
       <ul class="expense-list" id="settlement-expenses"></ul>

@@ -14,12 +14,12 @@ const state = {
   token: null, me: null,          // eingeloggter PocketBase-User
   group: null,                    // aktueller Haushalt (split_groups)
   members: [],                    // [{ user, display_name }] – genau 2
-  categories: ['Lebensmittel', 'Drogerie', 'Haushalt', 'Wohnen', 'Restaurant', 'Freizeit', 'Urlaub', 'Transport', 'Geschenke', 'Sonstiges'],
+  categories: ['Lebensmittel', 'Drogerie', 'Bär', 'Haushalt', 'Wohnen', 'Restaurant', 'Freizeit', 'Urlaub', 'Transport', 'Geschenke', 'Sonstiges'],
   expenses: [], balance: null, editing: null,
 };
 
 const CAT_ICONS = {
-  Lebensmittel: '🛒', Drogerie: '🧴', Haushalt: '🏠', Wohnen: '🛋️', Restaurant: '🍽️',
+  Lebensmittel: '🛒', Drogerie: '🧴', Bär: '🐕', Haushalt: '🏠', Wohnen: '🛋️', Restaurant: '🍽️',
   Freizeit: '🎬', Urlaub: '✈️', Transport: '🚗', Geschenke: '🎁', Sonstiges: '📦',
 };
 
@@ -360,10 +360,11 @@ async function loadHistory() {
         </div>
       </li>`;
   }).join('');
-  el.querySelectorAll('.settlement').forEach((li) => li.addEventListener('click', () => showSettlement(li.dataset.id)));
+  el.querySelectorAll('.settlement').forEach((li) => li.addEventListener('click', () => showSettlement(li.dataset.id, li.querySelector('.title').textContent)));
 }
 
-async function showSettlement(id) {
+async function showSettlement(id, title = 'Abrechnung') {
+  $('#settlement-title').textContent = title;
   const expenses = await listAll('split_expenses', { filter: `settlement = ${q(id)}`, sort: '-date,-created' });
   const b = computeBalance(expenses);
   renderBalance($('#settlement-balance'), b, { settled: true });
@@ -615,7 +616,11 @@ form.addEventListener('submit', async (ev) => {
     toast('Gespeichert ✓');
     await loadOverview();
   } catch (e) {
-    formError(e.status === 404 ? 'Diese Ausgabe wurde inzwischen abgerechnet oder gelöscht.' : e.message);
+    if (e.data?.data?.category) {
+      formError(`Die Kategorie „${sheetState.category}“ ist in PocketBase noch nicht freigeschaltet. Admin: split_expenses → Feld „category“ → Wert ergänzen.`);
+    } else {
+      formError(e.status === 404 ? 'Diese Ausgabe wurde inzwischen abgerechnet oder gelöscht.' : e.message);
+    }
   }
 });
 

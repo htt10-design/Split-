@@ -178,7 +178,17 @@ legend { font-size: .85rem; color: var(--muted); font-weight: 500; margin-bottom
   padding: 0 16px calc(env(safe-area-inset-bottom) + 140px);
   display: flex; flex-direction: column; gap: 1.2rem;
 }
-#back-btn { align-self: flex-start; margin-top: .2rem; }
+/* Kopfzeile Detailansicht mit Zurück-Button (44px = empfohlene Mindestgröße für Touch) */
+.detail-head { display: flex; align-items: center; gap: .75rem; margin-top: .2rem; }
+.back-btn {
+  flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; padding: 0; cursor: pointer;
+  background: var(--surface); color: var(--accent);
+  border: 1px solid var(--border); box-shadow: var(--shadow);
+}
+.back-btn svg { width: 22px; height: 22px; margin-left: -2px; }
+.back-btn:active { transform: scale(.94); background: var(--surface-2); }
+#settlement-title { font-size: 1.25rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: .5rem; }
 
 /* Balance */

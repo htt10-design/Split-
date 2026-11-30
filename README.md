@@ -59,6 +59,14 @@ komplett abgerechnet oder gar nichts.
 
 Fertig. Login in der App erfolgt mit E-Mail + Passwort aus `users`.
 
+### Neue Kategorie ergänzen
+Kategorien sind in PocketBase ein Auswahlfeld mit festen Werten. Für eine neue Kategorie:
+1. Admin → *Collections* → `split_expenses` → ⚙️ → Feld **category** aufklappen → Wert ergänzen → *Save changes*.
+2. In `public/app.js` den Namen in `categories` und ein Symbol in `CAT_ICONS` eintragen.
+
+Ein erneuter Import der JSON-Datei hilft hier **nicht**: Mit „Merge“ behält PocketBase bei bestehenden
+Feldern die alte Definition.
+
 ### API-Regeln (Kurzfassung)
 
 Alle Regeln setzen `@request.auth.id != ''` voraus **und** prüfen zusätzlich, dass der eingeloggte Benutzer
